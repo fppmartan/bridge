@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta - Dashboard Administrativo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body { background-color: #f8fafc; color: #0f172a; display: flex; min-height: 100vh; }
+
+    /* Sidebar Escura (igual ao print) */
+    aside {
+      width: 240px;
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      padding: 0 12px 28px;
+    }
+    .brand-icon {
+      background: #2563eb;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+    .menu { display: flex; flex-direction: column; gap: 6px; }
+    .menu a {
+      color: #94a3b8;
+      text-decoration: none;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .menu a.active { background-color: #2563eb; color: #ffffff; }
+    .menu a:hover:not(.active) { background-color: #1e293b; color: #ffffff; }
+
+    /* Conteúdo Principal */
+    .main-wrapper { flex: 1; display: flex; flex-direction: column; }
+    header {
+      background: #ffffff;
+      padding: 18px 32px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { font-size: 1.35rem; color: #0f172a; }
+    .user-info { text-align: right; }
+    .user-info strong { display: block; font-size: 0.9rem; color: #0f172a; }
+    .user-info span { font-size: 0.78rem; color: #64748b; }
+
+    main { padding: 32px; max-width: 1200px; width: 100%; }
+
+    /* Cards de Métricas */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .stat-card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+    }
+    .stat-card span { color: #64748b; font-size: 0.9rem; display: block; margin-bottom: 10px; }
+    .stat-card strong { font-size: 2rem; color: #0f172a; }
+
+    /* Tabela de Chamados */
+    .table-card {
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      padding: 24px;
+      overflow-x: auto;
+    }
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .table-header h2 { font-size: 1.15rem; }
+
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: #64748b;
+      padding: 12px 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    td {
+      padding: 16px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.92rem;
+      vertical-align: middle;
+    }
+    .protocolo-col { color: #2563eb; font-weight: 600; }
+
+    /* Badges de Status */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .badge-aberto { background: #fef2f2; color: #dc2626; }
+    .badge-andamento { background: #eff6ff; color: #2563eb; }
+    .badge-concluido { background: #f0fdf4; color: #16a34a; }
+
+    .btn-action {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #2563eb;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn-action:hover { background: #eff6ff; border-color: #2563eb; }
+
+    /* Modal de Gerenciamento do Chamado */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    .modal-box h3 { margin-bottom: 14px; font-size: 1.2rem; }
+    .detail-item { margin-bottom: 10px; font-size: 0.92rem; color: #334155; }
+    .form-group { margin: 16px 0; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.95rem;
+    }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+    .btn-primary { background: #2563eb; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .btn-cancel { background: #f1f5f9; color: #475569; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <!-- Menu Lateral -->
+  <aside>
+    <div>
+      <div class="brand">
+        <div class="brand-icon">C</div>
+        conecta
+      </div>
+      <nav class="menu">
+        <a class="active">📊 Dashboard</a>
+        <a onclick="window.location.href='index.html'">🌐 Área do Cliente</a>
+      </nav>
+    </div>
+    <div style="font-size: 0.8rem; color: #64748b; padding: 0 12px;">
+      Painel Interno v1.0
+    </div>
+  </aside>
+
+  <!-- Área Direita -->
+  <div class="main-wrapper">
+    <header>
+      <h1>Dashboard Administrativo</h1>
+      <div class="user-info">
+        <strong>Mariana Costa</strong>
+        <span>Administradora</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- Contadores -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>Chamados abertos</span>
+          <strong id="count-aberto">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Chamados em andamento</span>
+          <strong id="count-andamento">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Chamados concluídos</span>
+          <strong id="count-concluido">0</strong>
+        </div>
+      </div>
+
+      <!-- Tabela -->
+      <div class="table-card">
+        <div class="table-header">
+          <h2>Chamados recentes</h2>
+          <button class="btn-action" onclick="carregarChamados()">↻ Atualizar lista</button>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Protocolo</th>
+              <th>Cliente</th>
+              <th>Serviço / Endereço</th>
+              <th>Técnico</th>
+              <th>Status</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-corpo">
+            <!-- Preenchido via JS -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal para Encaminhar Técnico e Atualizar Status -->
+  <div class="modal-overlay" id="modalGerenciar">
+    <div class="modal-box">
+      <h3>Gerenciar Chamado <span id="modalProtocolo" style="color: #2563eb;"></span></h3>
+      <div class="detail-item"><strong>Cliente:</strong> <span id="modalCliente"></span></div>
+      <div class="detail-item"><strong>Serviço:</strong> <span id="modalServico"></span></div>
+      <div class="detail-item"><strong>Endereço:</strong> <span id="modalEndereco"></span></div>
+
+      <div class="form-group">
+        <label>Encaminhar para Técnico</label>
+        <select id="selectTecnico">
+          <option value="Não atribuído">Aguardando atribuição...</option>
+          <option value="João Silva (Instalador)">João Silva (Instalador)</option>
+          <option value="Marcos Oliveira (Manutenção)">Marcos Oliveira (Manutenção)</option>
+          <option value="Fernanda Lima (Suporte Técnico)">Fernanda Lima (Suporte Técnico)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Atualizar Status</label>
+        <select id="selectStatus">
+          <option value="Aberto">Aberto</option>
+          <option value="Em andamento">Em andamento</option>
+          <option value="Concluído">Concluído</option>
+        </select>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="fecharModal()">Cancelar</button>
+        <button class="btn-primary" onclick="salvarAlteracoes()">Salvar alterações</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let protocoloSelecionado = null;
+
+    // Inicializa dados de exemplo se estiver vazio
+    function inicializarDados() {
+      if (!localStorage.getItem('chamados_conecta')) {
+        const iniciais = [
+          {
+            protocolo: '2026-000123',
+            nome: 'Carlos Oliveira',
+            servico: 'Manutenção',
+            endereco: 'Rua Barata Ribeiro, 300 - Copacabana',
+            tecnico: 'João Silva (Instalador)',
+            status: 'Em andamento'
+          },
+          {
+            protocolo: '2026-000122',
+            nome: 'Beatriz Santos',
+            servico: 'Instalação',
+            endereco: 'Av. das Américas, 4200 - Barra',
+            tecnico: 'Marcos Oliveira (Manutenção)',
+            status: 'Concluído'
+          }
+        ];
+        localStorage.setItem('chamados_conecta', JSON.stringify(iniciais));
+      }
+    }
+
+    function carregarChamados() {
+      inicializarDados();
+      const lista = JSON.parse(localStorage.getItem('chamados_conecta')) || [];
+      const tbody = document.getElementById('tabela-corpo');
+      tbody.innerHTML = '';
+
+      let abertos = 0, andamento = 0, concluidos = 0;
+
+      // Mostra os mais recentes primeiro
+      [...lista].reverse().forEach(chamado => {
+        // Normaliza status caso venha com texto extra do index.html
+        let statusLimpo = 'Aberto';
+        if (chamado.status.toLowerCase().includes('andamento')) statusLimpo = 'Em andamento';
+        if (chamado.status.toLowerCase().includes('concluído') || chamado.status.toLowerCase().includes('concluido')) statusLimpo = 'Concluído';
+
+        if (statusLimpo === 'Aberto') abertos++;
+        if (statusLimpo === 'Em andamento') andamento++;
+        if (statusLimpo === 'Concluído') concluidos++;
+
+        let badgeClass = 'badge-aberto';
+        if (statusLimpo === 'Em andamento') badgeClass = 'badge-andamento';
+        if (statusLimpo === 'Concluído') badgeClass = 'badge-concluido';
+
+        const tecnico = chamado.tecnico || 'Não atribuído';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="protocolo-col">#${chamado.protocolo}</td>
+          <td><strong>${chamado.nome}</strong></td>
+          <td>${chamado.servico}<br><small style="color:#64748b">${chamado.endereco}</small></td>
+          <td>${tecnico}</td>
+          <td><span class="badge ${badgeClass}">● ${statusLimpo}</span></td>
+          <td><button class="btn-action" onclick="abrirModal('${chamado.protocolo}')">Visualizar</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('count-aberto').textContent = abertos;
+      document.getElementById('count-andamento').textContent = andamento;
+      document.getElementById('count-concluido').textContent = concluidos;
+    }
+
+    function abrirModal(protocolo) {
+      const lista = JSON.parse(localStorage.getItem('chamados_conecta')) || [];
+      const chamado = lista.find(c => c.protocolo === protocolo);
+      if (!chamado) return;
+
+      protocoloSelecionado = protocolo;
+      document.getElementById('modalProtocolo').textContent = '#' + chamado.protocolo;
+      document.getElementById('modalCliente').textContent = chamado.nome;
+      document.getElementById('modalServico').textContent = chamado.servico;
+      document.getElementById('modalEndereco').textContent = chamado.endereco;
+      document.getElementById('selectTecnico').value = chamado.tecnico || 'Não atribuído';
+
+      let statusLimpo = 'Aberto';
+      if (chamado.status.toLowerCase().includes('andamento')) statusLimpo = 'Em andamento';
+      if (chamado.status.toLowerCase().includes('concluído')) statusLimpo = 'Concluído';
+      document.getElementById('selectStatus').value = statusLimpo;
+
+      document.getElementById('modalGerenciar').style.display = 'flex';
+    }
+
+    function fecharModal() {
+      document.getElementById('modalGerenciar').style.display = 'none';
+      protocoloSelecionado = null;
+    }
+
+    function salvarAlteracoes() {
+      const lista = JSON.parse(localStorage.getItem('chamados_conecta')) || [];
+      const index = lista.findIndex(c => c.protocolo === protocoloSelecionado);
+
+      if (index !== -1) {
+        const tecnico = document.getElementById('selectTecnico').value;
+        const status = document.getElementById('selectStatus').value;
+
+        lista[index].tecnico = tecnico;
+        // Atualiza o status no formato lido tanto pelo admin quanto pela consulta do cliente
+        lista[index].status = tecnico !== 'Não atribuído'
+          ? `${status} (Técnico: ${tecnico})`
+          : status;
+
+        localStorage.setItem('chamados_conecta', JSON.stringify(lista));
+      }
+
+      fecharModal();
+      carregarChamados();
+    }
+
+    carregarChamados();
+  </script>
+</body>
+</html>
