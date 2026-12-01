@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bridge - Entrar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Cabeçalho */
+    header {
+      background: #ffffff;
+      padding: 16px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      text-decoration: none;
+    }
+    .logo-icon {
+      background: #2563eb;
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #64748b;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: #2563eb; }
+
+    /* Área Central */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .login-card {
+      max-width: 960px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+      border: 1px solid #eef2f7;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 44% 56%;
+    }
+
+    /* Coluna Esquerda */
+    .login-visual {
+      background: linear-gradient(180deg, #eef3ff 0%, #e8eeff 100%);
+      padding: 44px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .visual-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #2563eb;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .login-visual h1 {
+      font-size: 2rem;
+      line-height: 1.2;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 20px;
+      letter-spacing: -0.02em;
+    }
+    .login-visual p {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #64748b;
+      margin-top: 12px;
+    }
+    .illustration-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0;
+    }
+    .illustration-wrap svg {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      display: block;
+    }
+    .visual-trust {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    /* Coluna Direita */
+    .login-form-panel {
+      background: #ffffff;
+      padding: 52px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .login-form-panel h2 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+    .form-subtitle {
+      font-size: 0.92rem;
+      color: #64748b;
+      margin: 8px 0 28px;
+    }
+
+    /* Feedback de validação/login */
+    .feedback-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      line-height: 1.4;
+    }
+    .feedback-box.hidden { display: none; }
+    .feedback-box.error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+    }
+    .feedback-box.success {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #047857;
+    }
+
+    /* Campos do Formulário */
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 7px;
+    }
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+    .input-wrapper input {
+      width: 100%;
+      padding: 12px 14px 12px 42px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #0f172a;
+      background: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input-wrapper.has-toggle input { padding-right: 44px; }
+    .input-wrapper input::placeholder { color: #94a3b8; }
+    .input-wrapper input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .input-wrapper input.input-error {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    }
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      border-radius: 6px;
+      transition: color 0.2s;
+    }
+    .toggle-password:hover { color: #2563eb; }
+
+    /* Opções e Botão */
+    .form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 4px 0 22px;
+      font-size: 0.85rem;
+    }
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #475569;
+      cursor: pointer;
+      user-select: none;
+    }
+    .checkbox-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #2563eb;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .text-link {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: inherit;
+    }
+    .text-link:hover { text-decoration: underline; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px 18px;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+    .btn-submit:hover { background: #1d4ed8; }
+    .btn-submit:active { transform: translateY(1px); }
+    .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; }
+
+    .signup-prompt {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 0.875rem;
+      color: #64748b;
+    }
+    .panel-trust {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 26px;
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+
+    /* Rodapé */
+    footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .footer-links a {
+      color: #64748b;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: #2563eb; }
+    .footer-lock {
+      display: inline-flex;
+      align-items: center;
+      color: #64748b;
+    }
+
+    /* Modais discretos */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-overlay.hidden { display: none; }
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+      border: 1px solid #e2e8f0;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .modal-header h3 { font-size: 1.2rem; color: #0f172a; }
+    .modal-close {
+      background: none;
+      border: none;
+      color: #64748b;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .modal-close:hover { color: #0f172a; }
+    .modal-desc {
+      font-size: 0.88rem;
+      color: #64748b;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .btn-outline {
+      flex: 1;
+      padding: 11px 16px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      color: #334155;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-outline:hover { border-color: #2563eb; color: #2563eb; }
+
+    /* Responsividade */
+    @media (max-width: 820px) {
+      .login-card { grid-template-columns: 1fr; max-width: 500px; }
+      .login-visual { padding: 32px 26px; }
+      .login-visual h1 { font-size: 1.65rem; }
+      .login-form-panel { padding: 36px 26px; }
+      footer { justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header>
+    <a href="index.html" class="logo">
+      <div class="logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 5.5C4 4.39543 4.89543 3.5 6 3.5H18C19.1046 3.5 20 4.39543 20 5.5V14.5C20 15.6046 19.1046 16.5 18 16.5H9.5L5.2 20.1C4.68 20.53 4 20.16 4 19.48V5.5Z" fill="#ffffff"/>
+          <rect x="7.5" y="7.5" width="9" height="1.8" rx="0.9" fill="#2563eb"/>
+          <rect x="7.5" y="11" width="6" height="1.8" rx="0.9" fill="#2563eb"/>
+        </svg>
+      </div>
+      <span>Bridge</span>
+    </a>
+
+    <a href="index.html" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5"></path>
+        <path d="M12 19l-7-7 7-7"></path>
+      </svg>
+      <span>Voltar ao início</span>
+    </a>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main>
+    <section class="login-card" aria-label="Área de autenticação">
+
+      <!-- COLUNA ESQUERDA: MENSAGEM E ILUSTRAÇÃO -->
+      <div class="login-visual">
+        <div>
+          <span class="visual-badge">Sua central de atendimento</span>
+          <h1>Pessoas cuidando<br>de pessoas.</h1>
+          <p>Tudo o que você precisa para acompanhar seus atendimentos, em um só lugar.</p>
+        </div>
+
+        <div class="illustration-wrap" aria-hidden="true">
+          <svg viewBox="0 0 320 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Círculo decorativo de fundo -->
+            <circle cx="160" cy="126" r="88" fill="#DCE6FD"/>
+
+            <!-- Elementos decorativos (pontinhos e sinal +) -->
+            <circle cx="88" cy="176" r="3" fill="#B6C9F8"/>
+            <circle cx="242" cy="178" r="2.8" fill="#9BB6F7"/>
+            <circle cx="256" cy="144" r="2" fill="#B6C9F8"/>
+            <circle cx="105" cy="70" r="2.2" fill="#B6C9F8"/>
+            <path d="M225 46V58M219 52H231" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
+
+            <!-- Balão de chat branco à esquerda -->
+            <g>
+              <rect x="40" y="90" width="76" height="44" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+              <path d="M104 134L114 142L112 132" fill="#FFFFFF"/>
+              <rect x="54" y="105" width="38" height="4.5" rx="2.25" fill="#93C5FD"/>
+              <rect x="54" y="116" width="48" height="4.5" rx="2.25" fill="#E2E8F0"/>
+            </g>
+
+            <!-- Balão de chat azul à direita -->
+            <g>
+              <rect x="206" y="72" width="78" height="46" rx="12" fill="#2563EB"/>
+              <path d="M216 118L207 127L227 118" fill="#2563EB"/>
+              <circle cx="231" cy="95" r="3.2" fill="#FFFFFF"/>
+              <circle cx="245" cy="95" r="3.2" fill="#FFFFFF"/>
+              <circle cx="259" cy="95" r="3.2" fill="#FFFFFF"/>
+            </g>
+
+            <!-- Atendente -->
+            <!-- Cabelo traseiro -->
+            <path d="M126 108C126 84 141 70 160 70C179 70 194 84 194 108V146C194 152 189 156 183 156H137C131 156 126 152 126 146V108Z" fill="#172554"/>
+
+            <!-- Ombros / camisa azul -->
+            <path d="M110 184C113 158 132 146 160 146C188 146 207 158 210 184H110Z" fill="#2563EB"/>
+            <!-- Gola branca -->
+            <path d="M144 146L160 164L176 146H144Z" fill="#FFFFFF"/>
+            <!-- Pescoço -->
+            <rect x="151" y="130" width="18" height="20" rx="8" fill="#E59876"/>
+            <!-- Orelhas -->
+            <circle cx="137" cy="112" r="5" fill="#E59876"/>
+            <circle cx="183" cy="112" r="5" fill="#E59876"/>
+            <!-- Rosto -->
+            <rect x="139" y="84" width="42" height="50" rx="21" fill="#F0AA8A"/>
+            <!-- Franja -->
+            <path d="M138 103C138 87 148 78 160 78C172 78 182 87 182 103C174 96 167 93 160 93C153 93 146 96 138 103Z" fill="#172554"/>
+            <!-- Sobrancelhas e olhos -->
+            <path d="M147 104C149 102.5 152 102.5 154 104" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M166 104C168 102.5 171 102.5 173 104" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="151" cy="110" r="2.2" fill="#1E293B"/>
+            <circle cx="169" cy="110" r="2.2" fill="#1E293B"/>
+            <!-- Sorriso -->
+            <path d="M153 121C156.5 125 163.5 125 167 121" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+
+            <!-- Headset -->
+            <path d="M134 109C134 91 145 79 160 79C175 79 186 91 186 109" stroke="#1E3A8A" stroke-width="4.5" stroke-linecap="round"/>
+            <rect x="130" y="102" width="7" height="19" rx="3.5" fill="#0F172A"/>
+            <rect x="183" y="102" width="7" height="19" rx="3.5" fill="#0F172A"/>
+            <path d="M185 117C182 125 173 127 166 127" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="165" cy="127" r="2.5" fill="#0F172A"/>
+
+            <!-- Selo verde de confirmação -->
+            <g>
+              <circle cx="222" cy="148" r="18" fill="#FFFFFF"/>
+              <circle cx="222" cy="148" r="15" fill="#22C55E"/>
+              <path d="M215.5 148.5L220 153L229 143.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+
+            <!-- Notebook -->
+            <g>
+              <!-- Base escura -->
+              <path d="M104 198H216L222 204H98L104 198Z" fill="#0F172A"/>
+              <rect x="94" y="203" width="132" height="5" rx="2.5" fill="#1E3A8A"/>
+              <!-- Tampa / Tela traseira -->
+              <path d="M111 154C111 150.686 113.686 148 117 148H203C206.314 148 209 150.686 209 154L204 198H116L111 154Z" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="3"/>
+              <!-- Círculo central do notebook -->
+              <circle cx="160" cy="173" r="8" fill="#E2E8F0"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="visual-trust">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+          </svg>
+          <span>Seus dados sempre protegidos</span>
+        </div>
+      </div>
+
+      <!-- COLUNA DIREITA: FORMULÁRIO DE LOGIN -->
+      <div class="login-form-panel">
+        <h2>Bem-vindo de volta!</h2>
+        <p class="form-subtitle">Acesse sua conta para gerenciar seus atendimentos.</p>
+
+        <div id="loginFeedback" class="feedback-box hidden" role="alert" aria-live="polite"></div>
+
+        <form id="formLogin" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">E-mail</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </span>
+              <input type="email" id="loginEmail" placeholder="seuemail@exemplo.com" autocomplete="email" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="loginSenha">Senha</label>
+            <div class="input-wrapper has-toggle">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </span>
+              <input type="password" id="loginSenha" placeholder="Digite sua senha" autocomplete="current-password" required>
+              <button type="button" id="toggleSenha" class="toggle-password" aria-label="Mostrar senha" title="Mostrar ou ocultar senha">
+                <svg id="iconEyeOpen" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg id="iconEyeClosed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                  <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+                  <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+                  <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+                  <line x1="2" y1="2" x2="22" y2="22"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="checkbox-label" for="lembrarMim">
+              <input type="checkbox" id="lembrarMim">
+              <span>Lembrar de mim</span>
+            </label>
+            <button type="button" id="linkEsqueceuSenha" class="text-link">Esqueceu sua senha?</button>
+          </div>
+
+          <button type="submit" id="btnEntrar" class="btn-submit">Entrar</button>
+        </form>
+
+        <p class="signup-prompt">
+          Não tem uma conta? <button type="button" id="linkCadastro" class="text-link">Cadastre-se</button>
+        </p>
+
+        <div class="panel-trust">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Ambiente seguro e protegido</span>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <span>© 2026 Bridge. Todos os direitos reservados.</span>
+    <div class="footer-links">
+      <a href="#privacidade" onclick="event.preventDefault(); mostrarAvisoRodape('Política de privacidade disponível apenas no ambiente de demonstração.');">Política de privacidade</a>
+      <a href="#termos" onclick="event.preventDefault(); mostrarAvisoRodape('Termos de uso disponíveis apenas no ambiente de demonstração.');">Termos de uso</a>
+      <span class="footer-lock" title="Conexão segura">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </span>
+    </div>
+  </footer>
+
+  <!-- MODAL: CADASTRE-SE -->
+  <div id="modalCadastro" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="tituloCadastro">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="tituloCadastro">Criar conta na Bridge</h3>
+        <button type="button" class="modal-close" onclick="fecharModal('modalCadastro')" aria-label="Fechar">&times;</button>
+      </div>
+      <p class="modal-desc">Cadastre um usuário de teste para acessar a central de atendimento.</p>
+
+      <div id="cadastroFeedback" class="feedback-box hidden" role="alert"></div>
+
+      <form id="formCadastro" novalidate>
+        <div class="form-group">
+          <label for="cadNome">Nome completo</label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <input type="text" id="cadNome" placeholder="Ex: Maria Silva" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cadEmail">E-mail</label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </span>
+            <input type="email" id="cadEmail" placeholder="seuemail@exemplo.com" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cadSenha">Senha</label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+            <input type="password" id="cadSenha" placeholder="Mínimo de 6 caracteres" required>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" onclick="fecharModal('modalCadastro')">Cancelar</button>
+          <button type="submit" class="btn-submit" style="flex: 1;">Criar conta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ESQUECEU A SENHA -->
+  <div id="modalRecuperar" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="tituloRecuperar">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="tituloRecuperar">Recuperar senha</h3>
+        <button type="button" class="modal-close" onclick="fecharModal('modalRecuperar')" aria-label="Fechar">&times;</button>
+      </div>
+      <p class="modal-desc">Ambiente de demonstração: informe o e-mail cadastrado para simular o envio das instruções de redefinição.</p>
+
+      <div id="recuperarFeedback" class="feedback-box hidden" role="alert"></div>
+
+      <form id="formRecuperar" novalidate>
+        <div class="form-group">
+          <label for="recEmail">E-mail cadastrado</label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </span>
+            <input type="email" id="recEmail" placeholder="seuemail@exemplo.com" required>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" onclick="fecharModal('modalRecuperar')">Fechar</button>
+          <button type="submit" class="btn-submit" style="flex: 1;">Enviar instruções</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_USUARIOS = 'usuarios_bridge';
+    const STORAGE_SESSAO = 'usuario_logado_bridge';
+    const STORAGE_LEMBRAR = 'bridge_lembrar_email';
+    const ADMIN_PADRAO = {
+      nome: 'Administrador',
+      email: 'admin@bridge.com',
+      senha: 'admin123',
+      perfil: 'admin'
+    };
+
+    function obterUsuarios() {
+      try {
+        const salvo = JSON.parse(localStorage.getItem(STORAGE_USUARIOS));
+        return Array.isArray(salvo) ? salvo : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function garantirAdminPadrao() {
+      const usuarios = obterUsuarios();
+      const existeAdmin = usuarios.some(
+        u => (u.email || '').toLowerCase() === ADMIN_PADRAO.email
+      );
+      if (!existeAdmin) {
+        usuarios.unshift(ADMIN_PADRAO);
+        localStorage.setItem(STORAGE_USUARIOS, JSON.stringify(usuarios));
+      }
+    }
+
+    function validarEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function exibirFeedback(elementoId, tipo, mensagem) {
+      const box = document.getElementById(elementoId);
+      box.className = 'feedback-box ' + tipo;
+      box.textContent = mensagem;
+    }
+
+    function limparFeedback(elementoId) {
+      const box = document.getElementById(elementoId);
+      box.className = 'feedback-box hidden';
+      box.textContent = '';
+    }
+
+    function mostrarAvisoRodape(mensagem) {
+      exibirFeedback('loginFeedback', 'success', mensagem);
+    }
+
+    function abrirModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function fecharModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // Inicialização: cria admin padrão e restaura "Lembrar de mim"
+    garantirAdminPadrao();
+
+    const emailInput = document.getElementById('loginEmail');
+    const senhaInput = document.getElementById('loginSenha');
+    const lembrarCheckbox = document.getElementById('lembrarMim');
+
+    const emailLembrado = localStorage.getItem(STORAGE_LEMBRAR);
+    if (emailLembrado) {
+      emailInput.value = emailLembrado;
+      lembrarCheckbox.checked = true;
+    }
+
+    // Alternar visibilidade da senha
+    document.getElementById('toggleSenha').addEventListener('click', function () {
+      const mostrando = senhaInput.type === 'text';
+      senhaInput.type = mostrando ? 'password' : 'text';
+      document.getElementById('iconEyeOpen').style.display = mostrando ? 'block' : 'none';
+      document.getElementById('iconEyeClosed').style.display = mostrando ? 'none' : 'block';
+      this.setAttribute('aria-label', mostrando ? 'Mostrar senha' : 'Ocultar senha');
+    });
+
+    // Limpar estado de erro ao digitar
+    [emailInput, senhaInput].forEach(campo => {
+      campo.addEventListener('input', () => {
+        campo.classList.remove('input-error');
+      });
+    });
+
+    // Envio do formulário de login
+    document.getElementById('formLogin').addEventListener('submit', function (e) {
+      e.preventDefault();
+      limparFeedback('loginFeedback');
+      emailInput.classList.remove('input-error');
+      senhaInput.classList.remove('input-error');
+
+      const email = emailInput.value.trim();
+      const senha = senhaInput.value;
+
+      if (!email) {
+        emailInput.classList.add('input-error');
+        exibirFeedback('loginFeedback', 'error', 'Informe o seu e-mail para continuar.');
+        emailInput.focus();
+        return;
+      }
+
+      if (!validarEmail(email)) {
+        emailInput.classList.add('input-error');
+        exibirFeedback('loginFeedback', 'error', 'Digite um endereço de e-mail válido.');
+        emailInput.focus();
+        return;
+      }
+
+      if (!senha) {
+        senhaInput.classList.add('input-error');
+        exibirFeedback('loginFeedback', 'error', 'Informe a sua senha para continuar.');
+        senhaInput.focus();
+        return;
+      }
+
+      const usuarios = obterUsuarios();
+      const usuario = usuarios.find(
+        u => (u.email || '').toLowerCase() === email.toLowerCase() && u.senha === senha
+      );
+
+      if (!usuario) {
+        emailInput.classList.add('input-error');
+        senhaInput.classList.add('input-error');
+        exibirFeedback('loginFeedback', 'error', 'E-mail ou senha incorretos. Verifique seus dados e tente novamente.');
+        return;
+      }
+
+      if (lembrarCheckbox.checked) {
+        localStorage.setItem(STORAGE_LEMBRAR, usuario.email);
+      } else {
+        localStorage.removeItem(STORAGE_LEMBRAR);
+      }
+
+      localStorage.setItem(STORAGE_SESSAO, JSON.stringify({
+        nome: usuario.nome,
+        email: usuario.email,
+        perfil: usuario.perfil || 'usuario',
+        logadoEm: new Date().toISOString()
+      }));
+
+      const btnEntrar = document.getElementById('btnEntrar');
+      btnEntrar.disabled = true;
+      btnEntrar.textContent = 'Entrando...';
+      exibirFeedback('loginFeedback', 'success', `Login realizado com sucesso! Bem-vindo(a), ${usuario.nome}. Redirecionando...`);
+
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 800);
+    });
+
+    // Abrir modais
+    document.getElementById('linkCadastro').addEventListener('click', () => {
+      limparFeedback('cadastroFeedback');
+      document.getElementById('formCadastro').reset();
+      abrirModal('modalCadastro');
+    });
+
+    document.getElementById('linkEsqueceuSenha').addEventListener('click', () => {
+      limparFeedback('recuperarFeedback');
+      document.getElementById('formRecuperar').reset();
+      if (emailInput.value.trim()) {
+        document.getElementById('recEmail').value = emailInput.value.trim();
+      }
+      abrirModal('modalRecuperar');
+    });
+
+    // Fechar modal clicando fora ou pressionando Escape
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) fecharModal(overlay.id);
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        fecharModal('modalCadastro');
+        fecharModal('modalRecuperar');
+      }
+    });
+
+    // Cadastro de novo usuário no localStorage
+    document.getElementById('formCadastro').addEventListener('submit', function (e) {
+      e.preventDefault();
+      limparFeedback('cadastroFeedback');
+
+      const nome = document.getElementById('cadNome').value.trim();
+      const email = document.getElementById('cadEmail').value.trim();
+      const senha = document.getElementById('cadSenha').value;
+
+      if (!nome || nome.length < 2) {
+        exibirFeedback('cadastroFeedback', 'error', 'Informe seu nome completo.');
+        return;
+      }
+      if (!validarEmail(email)) {
+        exibirFeedback('cadastroFeedback', 'error', 'Informe um e-mail válido.');
+        return;
+      }
+      if (!senha || senha.length < 6) {
+        exibirFeedback('cadastroFeedback', 'error', 'A senha deve ter pelo menos 6 caracteres.');
+        return;
+      }
+
+      const usuarios = obterUsuarios();
+      const jaExiste = usuarios.some(u => (u.email || '').toLowerCase() === email.toLowerCase());
+      if (jaExiste) {
+        exibirFeedback('cadastroFeedback', 'error', 'Este e-mail já está cadastrado.');
+        return;
+      }
+
+      usuarios.push({ nome, email, senha, perfil: 'usuario' });
+      localStorage.setItem(STORAGE_USUARIOS, JSON.stringify(usuarios));
+
+      emailInput.value = email;
+      senhaInput.value = '';
+      fecharModal('modalCadastro');
+      exibirFeedback('loginFeedback', 'success', 'Conta criada com sucesso! Agora faça login com seu e-mail e senha.');
+    });
+
+    // Simulação de recuperação de senha
+    document.getElementById('formRecuperar').addEventListener('submit', function (e) {
+      e.preventDefault();
+      limparFeedback('recuperarFeedback');
+
+      const email = document.getElementById('recEmail').value.trim();
+      if (!validarEmail(email)) {
+        exibirFeedback('recuperarFeedback', 'error', 'Informe um e-mail válido.');
+        return;
+      }
+
+      const usuarios = obterUsuarios();
+      const encontrado = usuarios.find(u => (u.email || '').toLowerCase() === email.toLowerCase());
+      if (!encontrado) {
+        exibirFeedback('recuperarFeedback', 'error', 'Nenhum usuário encontrado com esse e-mail.');
+        return;
+      }
+
+      exibirFeedback('recuperarFeedback', 'success', `Simulação: instruções de redefinição enviadas para ${encontrado.email}.`);
+    });
+  </script>
+</body>
+</html>
